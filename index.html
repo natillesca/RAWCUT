@@ -3,69 +3,111 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RAWCUT — Tablas de madera cortadas en CNC</title>
-  <meta name="description" content="RAWCUT: balance boards y decks de madera, diseñados y cortados en CNC.">
+  <title>RAWCUT — Tablas de equilibrio</title>
+  <meta name="description" content="RAWCUT: tablas de equilibrio de madera.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    // Decide antes de pintar si se muestra la intro: solo en pantallas grandes, sin "reducir movimiento" y una vez por sesión
+    (function () {
+      try {
+        var skip = matchMedia('(max-width: 1023.98px), (prefers-reduced-motion: reduce)').matches ||
+          sessionStorage.getItem('rawcut-intro') === '1'
+        if (!skip) document.documentElement.classList.add('has-splash')
+      } catch (e) {}
+    })()
+  </script>
+  <noscript><style>.reveal, .line { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 <body>
 
-  <header class="nav">
-    <a href="#" class="nav-logo"><img src="assets/logo.png" alt="RAWCUT"></a>
-    <nav>
-      <a href="#productos">Productos</a>
-      <a href="#proceso">Proceso</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
+  <!-- Intro: el logo se "forja" letra por letra y vuela al menú -->
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash-bg" id="splashBg"></div>
+    <div class="splash-heat" id="splashHeat"></div>
+    <div class="splash-stage" id="splashStage">
+      <div class="splash-word" id="splashWord">
+        <span class="row"><span class="l">R</span><span class="l">A</span><span class="l">W</span></span>
+        <span class="row"><span class="l">C</span><span class="l">U</span><span class="l">T</span></span>
+      </div>
+      <p class="splash-eyebrow mono" id="splashEyebrow">Madera cruda · Corte preciso</p>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="inset">
+      <nav class="container nav-bar" aria-label="Principal">
+        <a href="#" class="logo focus" id="logo"><img src="assets/logo.png" alt="RAWCUT" width="2440" height="1780"></a>
+        <ul class="nav-links">
+          <li><a class="focus underline" href="#productos">Productos</a></li>
+          <li><a class="focus underline" href="#contacto">Contacto</a></li>
+        </ul>
+        <a href="#contacto" class="btn btn-small focus">Pedir una tabla</a>
+      </nav>
+    </div>
   </header>
 
-  <section class="hero">
-    <img src="assets/logo.png" alt="RAWCUT" class="hero-logo">
-    <p class="hero-tagline">Madera cruda. Corte preciso.</p>
-    <a href="#productos" class="btn">Ver productos</a>
-  </section>
+  <main>
+    <section class="hero" aria-label="Elige tu tabla">
+      <div class="beam" aria-hidden="true"></div>
+      <div class="inset">
+        <div class="container hero-grid">
 
-  <section id="productos" class="section">
-    <h2>Productos</h2>
-    <div class="grid">
-      <article class="card">
-        <div class="card-img"><img src="assets/balance-board.png" alt="Balance board RAWCUT"></div>
-        <h3>Balance Board</h3>
-        <p>Tabla de equilibrio en madera con rodillo. Entrena equilibrio y postura en casa.</p>
-      </article>
-      <article class="card">
-        <div class="card-img placeholder">Foto próximamente</div>
-        <h3>Deck Redondo</h3>
-        <p>Deck circular de dos niveles, cortado en CNC.</p>
-      </article>
-      <article class="card">
-        <div class="card-img placeholder">Foto próximamente</div>
-        <h3>Balance Board Skate</h3>
-        <p>Versión con forma de skate para practicar trucos y estabilidad.</p>
-      </article>
-    </div>
-  </section>
+          <div class="hero-copy">
+            <p class="eyebrow mono reveal" style="--d:.1s"><span aria-hidden="true"></span>Tablas de equilibrio</p>
+            <h1 class="display" id="title"></h1>
+            <p class="lead reveal" style="--d:.9s">Tablas de equilibrio de madera, terminadas a mano.</p>
+            <div class="actions reveal" style="--d:1s">
+              <a href="#contacto" class="btn btn-accent sheen focus">Pedir una tabla <span aria-hidden="true">→</span></a>
+              <a href="#productos" class="btn btn-ghost focus">Ver las tablas</a>
+            </div>
+            <ul class="trust reveal" style="--d:1.15s">
+              <li><span aria-hidden="true">◆</span>Diseño propio</li>
+              <li><span aria-hidden="true">◆</span>Terminación a mano</li>
+            </ul>
+          </div>
 
-  <section id="proceso" class="section dark">
-    <h2>Proceso</h2>
-    <div class="steps">
-      <div><span>01</span><h3>Diseño</h3><p>Cada pieza parte en plano digital.</p></div>
-      <div><span>02</span><h3>Corte CNC</h3><p>Corte preciso en madera seleccionada.</p></div>
-      <div><span>03</span><h3>Terminación</h3><p>Lijado y acabado a mano.</p></div>
-    </div>
-  </section>
+          <div class="bench">
+            <div class="picker-row reveal" style="--d:.35s">
+              <p class="mono label" id="pickerLabel">¿Qué tabla quieres ver?</p>
+              <div class="picker" id="picker" role="radiogroup" aria-labelledby="pickerLabel">
+                <span class="pill" id="pill" aria-hidden="true"></span>
+              </div>
+            </div>
 
-  <section id="contacto" class="section">
-    <h2>Contacto</h2>
-    <p>¿Quieres una tabla o un diseño a medida? Escríbenos.</p>
-    <a href="mailto:hola@rawcut.cl" class="btn">hola@rawcut.cl</a>
-  </section>
+            <div class="photo photo-hero reveal" style="--d:.5s" id="board" role="img" aria-label="Espacio para la foto de la tabla">
+              <div class="lamp" aria-hidden="true"></div>
+              <div class="sweep" aria-hidden="true"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="productos" class="section">
+      <div class="inset"><div class="container">
+        <p class="eyebrow mono"><span aria-hidden="true"></span>Las tablas</p>
+        <h2>Productos</h2>
+        <div class="cards" id="cards"></div>
+      </div></div>
+    </section>
+
+    <section id="contacto" class="section contact">
+      <div class="inset"><div class="container">
+        <h2>Contacto</h2>
+        <p>¿Quieres una tabla? Escríbenos.</p>
+        <a href="https://www.instagram.com/rawcut.cl" target="_blank" rel="noopener" class="btn btn-accent sheen focus">Síguenos en Instagram</a>
+      </div></div>
+    </section>
+  </main>
 
   <footer class="footer">
-    <p>© 2026 RAWCUT</p>
+    <div class="inset"><div class="container"><p class="mono">© 2026 RAWCUT</p></div></div>
   </footer>
 
+  <script src="main.js"></script>
 </body>
 </html>
